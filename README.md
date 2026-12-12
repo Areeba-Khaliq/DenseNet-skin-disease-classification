@@ -8,7 +8,7 @@ The full pipeline is in [`densenet121-ham10000.ipynb`](densenet121-ham10000.ipyn
 
 ## Problem
 
-HAM10000 has 10,015 images of 7,470 lesions. Many lesions were photographed more than once (2,501 lesions
+HAM10000 has 10,015 images of 7,470 lesions. Many lesions were photographed more than once (1,956 lesions
 have 2 to 6 images). If images are split at random, photos of the same lesion end up in both train and test,
 and the model gets scored on lesions it has already seen.
 
@@ -59,8 +59,8 @@ Per class (test):
 | vasc | 0.913 | 1.000 | 0.955 | 21 |
 
 **What these numbers say.** The model is strong on `nv`, `vasc` and `bcc`, but melanoma recall is only 0.58,
-and melanoma is the class that matters most clinically. Most melanoma errors are confusions with `nv` and
-`bkl`. The `df` and `vasc` scores come from very small test counts (9 and 21 images), so they are not
+and melanoma is the class that matters most clinically.
+The `df` and `vasc` scores come from very small test counts (9 and 21 images), so they are not
 reliable. This is a single run on one split, not cross-validated.
 
 ## How to run
